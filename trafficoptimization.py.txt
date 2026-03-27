@@ -1,0 +1,28 @@
+import numpy as np
+
+# Traffic matrix (time / congestion)
+traffic = np.array([
+    [0, 5, 9, 0],
+    [5, 0, 3, 7],
+    [9, 3, 0, 1],
+    [0, 7, 1, 0]
+])
+
+n = len(traffic)
+
+# Replace 0 with infinity (except diagonal)
+for i in range(n):
+    for j in range(n):
+        if i != j and traffic[i][j] == 0:
+            traffic[i][j] = np.inf
+
+# Floyd-Warshall Algorithm (shortest path)
+dist = traffic.copy()
+
+for k in range(n):
+    for i in range(n):
+        for j in range(n):
+            dist[i][j] = min(dist[i][j], dist[i][k] + dist[k][j])
+
+print("Optimized Traffic (Shortest Paths Matrix):")
+print(dist)
